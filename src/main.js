@@ -38,7 +38,8 @@ function displaySeries(){
     });
 }
 
-submit.addEventListener("submit", (e)=>{
+
+submit.addEventListener("click", (e)=>{
         e.preventDefault();
         const newMovie = createObjetMovie();
         if(!newMovie){
@@ -69,12 +70,10 @@ modif.addEventListener("click",(e)=>{
 
     for(let serie of state.movies){
         if(serie.id == state.editId){
-            console.log(serie);
             for(let [key , value] of Object.entries(serie)){
                 for(let [clé , valeur] of Object.entries(updatedMovie)){
                     if(key == clé){
                         serie[key] = valeur;
-                        console.log(serie);
                     }
                 }
             }
@@ -91,4 +90,44 @@ modif.addEventListener("click",(e)=>{
 
 
     
+})
+
+
+
+function chercherSerie(data){
+    const moviescherché = data.filter((e)=>e.name.toLowerCase().includes(chercher.value.trim().toLowerCase()));
+    return moviescherché;
+}
+
+function filtrerMovie(data){
+    if(filtrer.value == ""){
+        return data;
+    }
+    const moviesfiltré = [];
+    data.forEach((movie)=>{
+          const t = movie.genres.filter((e)=>e == filtrer.value) ;
+          if(t.length>0){
+            moviesfiltré.push(movie);
+          }
+    } );
+    return moviesfiltré;
+}
+
+
+chercher.addEventListener("input",()=>{
+        let dataChercher = state.movies;
+        if(filtrer.value){
+            dataChercher = filtrerMovie(dataChercher)
+        }
+        dataChercher = chercherMovie(dataChercher)
+        displaySeries(dataChercher);
+})
+
+filtrer.addEventListener("input",()=>{
+        let dataChercher = movies;
+        if(chercher.value){
+            dataChercher = chercherMovie(dataChercher)
+        }
+        dataChercher = filtrerMovie(dataChercher)
+        afficherMovies(dataChercher);
 })

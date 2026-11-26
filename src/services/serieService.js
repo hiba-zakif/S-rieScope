@@ -26,7 +26,7 @@ export async function getById(id) {
 export async function create(movie) {
     try {
         const response = await instance.post('/series', movie);
-        return console.log(response.data)
+        return response.data
     } catch (error) {
         console.log(error);
     }
@@ -35,7 +35,7 @@ export async function create(movie) {
 export async function update(id, updatedMovie) {
     try {
         const response = await instance.patch(`/series/${id}`, updatedMovie);
-        return console.log(response.data)
+        return response.data
     } catch (error) {
         console.log(error);
     }

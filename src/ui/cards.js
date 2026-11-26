@@ -76,6 +76,8 @@ export function cards (element){
                 return
             }
             remove(element.id);
+           
+            state.movies = state.movies.filter((movie)=> movie.id != element.id)            
             article.remove();
         })
 
