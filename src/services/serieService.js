@@ -12,11 +12,13 @@ export async function getAll(name,genre,language) {
     try {
         const response = await instance.get('/series',{
             params : {
-                name : name == undefined ? name : "" ,
-                genre : genre == undefined ? genre : "" ,
-                language : language == undefined ? language : "" ,
+                name : name == undefined ? ""  : name,
+                genre : genre == undefined ? ""  : genre,
+                language : language == undefined ? "" : language ,
             }
         });
+
+        
 
         
         gestionErreur(response);
