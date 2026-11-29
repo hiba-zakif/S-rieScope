@@ -34,12 +34,28 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 gap-2 my-5">
-                    <label for="" class="font-semibold">Description <span>facultative</span></label>
-                    <textarea name="" id="descSerie" placeholder="Résume la série en quelques mots…" class="border-1 border-[#393939]  rounded-sm p-1"></textarea>
-                    <p id="erreurDescSerie" class="text-[#FF0E0E]"></p>
+                <div class="grid grid-cols-2 gap-2 my-5">
+                    <div class="grid grid-cols-1 gap-2 ">
+                        <label for="" class="font-semibold">Langue *</label>
+                        <input id="langueSerie" type="text" placeholder="Ex. Arabe , Francais , anglais" class="border-1 border-[#393939]  rounded-sm p-1">
+                        <p id="erreurLangueSerie" class="text-[#FF0E0E]"></p>
+                    </div>
+                    <div class="grid grid-cols-1 gap-2 ">
+                        <label for="" class="font-semibold">Description <span>facultative</span></label>
+                        <textarea name="" id="descSerie" placeholder="Résume la série en quelques mots…" class="border-1 border-[#393939]  rounded-sm p-1"></textarea>
+                        <p id="erreurDescSerie" class="text-[#FF0E0E]"></p>
+                    </div>
+                    
                 </div>
-                <button type="submit" class="bg-[#EEEEEE] text-[#101010] p-2 rounded-lg">＋ Ajouter la série</button>
+                <button type="submit" id="submit" class="bg-[#EEEEEE] text-[#101010] p-2 rounded-lg ">
+                    <div class="inline-block">
+                        <span class=""> ＋</span>
+                        <svg class="loading w-4 h-4 hidden" fill="hsl(228, 97%, 42%)" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12,1A11,11,0,1,0,23,12,11,11,0,0,0,12,1Zm0,19a8,8,0,1,1,8-8A8,8,0,0,1,12,20Z" opacity=".25"/><path d="M12,4a8,8,0,0,1,7.89,6.7A1.53,1.53,0,0,0,21.38,12h0a1.5,1.5,0,0,0,1.48-1.75,11,11,0,0,0-21.72,0A1.5,1.5,0,0,0,2.62,12h0a1.53,1.53,0,0,0,1.49-1.3A8,8,0,0,1,12,4Z"><animateTransform attributeName="transform" type="rotate" dur="0.75s" values="0 12 12;360 12 12" repeatCount="indefinite"/></path></svg>
+                    </div>
+                     Ajouter la série
+                </button>
+                <button id="Modif" class="bg-[#EEEEEE] text-[#101010] p-2 rounded-lg hidden">enregistrer</button>
+                <button id="annulerModif" class="bg-[#EEEEEE] text-[#101010] p-2 rounded-lg hidden">Annuler la série</button>
             </form>
         </section>
 
@@ -47,26 +63,49 @@
             <h2 class="text-xl font-bold ">Catalogue des séries</h2>
             <p class="text-[#BABABA] my-2">Recherche par nom ou explore un genre.</p>
 
-            <form id="filtrerRechercher" class="grid grid-cols-1 md:grid-cols-3 gap-2 items-end bg-[#191919] border-1 border-[#393939] rounded-xl p-3">
+            <form id="filtrerRechercher" class="grid grid-cols-1 md:grid-cols-4 gap-2 items-end bg-[#191919] border-1 border-[#393939] rounded-xl p-3">
                 <div class="grid grid-cols-1">
                     <label for="">Recherche</label>
                     <input id="chercher" type="text" placeholder="Ex. Breaking Bad" class="p-2 border-1 border-[#393939] rounded-lg">
                 </div>
                 <div class="grid grid-cols-1">
                     <label for="">Genre</label>
-                    <select name="" id="filtrer" class="p-2 bg-[#191919] border-1 border-[#393939] rounded-lg">
+                    <select name="" id="filtrerGenre" class="p-2 bg-[#191919] border-1 border-[#393939] rounded-lg">
                         <option value="">Tous les genres</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-1">
+                    <label for="">Langues</label>
+                    <select name="" id="filtrerLangue" class="p-2 bg-[#191919] border-1 border-[#393939] rounded-lg">
+                        <option value="">Tous les langues</option>
                     </select>
                 </div>
                 <button type="reset" id="reset-button" class="p-2  border-1 border-[#393939] rounded-lg  ">↻ Réinitialiser</button>
             </form>
 
-            <p class="text-sm text-[#BABABA] my-4">6 séries affichées</p>
+            <p class="text-sm text-[#BABABA] my-4"><span class="total_series">0</span> séries affichées</p>
+            <p class="message text-sm  my-4"></p>
 
             <div class="listeMovies grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <article class="border-1 border-[#393939] rounded-2xl w-full animate-pulse">
+                    <img class="w-full rounded-t-2xl max-h-80"
+                    src="./assets/image.png"
+                    alt="photo du film Hellsing Ultimate">
+                    <div class="p-5">
+                        <h4 class="my-2 bg-[#292929] w-[100%] h-[1vh]"></h4>
+                        <div class="my-2">
+                            <span class="bg-[#292929] rounded-xl p-1 px-7 mr-2 "></span>
+                            <span class="bg-[#292929] rounded-xl p-1 px-7 mr-2 "></span>
+                            <span class="bg-[#292929] rounded-xl p-1 px-7 mr-2 "></span>
+                        </div>
+                        <p class="bg-[#292929] mb-3 p-8 rounded-2xl"></p>
+                    </div>
+                </article>
             </div>
         </section>
     </main>
-<script src="./js/script.js"></script>
+<script src="https://unpkg.com/axios@1.20.0/dist/axios.min.js"></script>
+<script type="module" src="./src/main.js"></script>
+<!-- <script src="./js/script.js"></script> -->
 </body>
 </html>
