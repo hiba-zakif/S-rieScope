@@ -1,4 +1,6 @@
 export let state = {
     movies : [],
-    editId : null
+    editId : null,
+    genres : [],
+    langues : [],
 }
