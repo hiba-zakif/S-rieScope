@@ -12,21 +12,34 @@ const erreurGenreSerie = document.getElementById("erreurGenreSerie");
 const erreurDescSerie = document.getElementById("erreurDescSerie");
 const erreurNomSerie = document.getElementById("erreurNomSerie");
 const chercher = document.getElementById("chercher");
-const filtrer = document.getElementById("filtrer");
+const filtrerGenre = document.querySelector("#filtrerGenre");
+const filtrerLangue = document.querySelector("#filtrerLangue");
 const reset = document.getElementById("reset-button");
 const form = document.getElementById("filtrerRechercher");
 const annulerModif = document.getElementById("annulerModif");
 const submit = document.getElementById("submit");
+const submit_icon = document.querySelector("svg");
+const submit_span = document.querySelector(".submit>span");
 const modif = document.getElementById("Modif");
+const total_series = document.querySelector(".total_series");
+const loading = document.querySelector(".loading");
+const icon_ajouter = document.querySelector("#submit span");
+const message = document.querySelector(".message");
+const ajouterMovie = document.querySelector("#ajouterMovie");
+
 
 
 
 async function loadSeries(){
-    const series =  await getAll();
-    listeMovies.textContent = "";
+    const response =  await getAll();
+    const series = await response.data;
+    total_series.textContent = series.length;
+    console.log(series);
     
+    listeMovies.textContent = "";
+    let i = 1;
     series.forEach(element => {
-        cards(element,listeMovies);
+        cards(element);        
     });  
 }
 loadSeries();
@@ -38,15 +51,27 @@ function displaySeries(){
     });
 }
 
-submit.addEventListener("submit", (e)=>{
+
+submit.addEventListener("click", (e)=>{
         e.preventDefault();
+        loading.classList.toggle("hidden");
+        icon_ajouter.classList.toggle("hidden");
+
         const newMovie = createObjetMovie();
+
+        
+
         if(!newMovie){
             console.log("undefined");
+            loading.classList.toggle("hidden");
+            icon_ajouter.classList.toggle("hidden");
             return
         }
-        cards(newMovie);
         create(newMovie);
+
+        state.movies.push(newMovie);
+
+        cards(newMovie);
         
     })
 
@@ -54,41 +79,80 @@ submit.addEventListener("submit", (e)=>{
 annulerModif.addEventListener("click",(e)=>{
     e.preventDefault();
 
-    ajouterMovie.reset();
-    
-    submit.classList.toggle("hidden");
-    annulerModif.classList.toggle("hidden");
-    modif.classList.toggle("hidden");
+    modeAjout();
 })
 
 modif.addEventListener("click",(e)=>{
     e.preventDefault();
     const updatedMovie = createObjetMovie();
-    update(state.editId, updatedMovie);
-    console.log(updatedMovie);
+    const response = update(state.editId, updatedMovie);
+
+    if(response.status == 400 ){
+        message.textContent = "Cette série n'existe plus";
+        modeAjout();
+        return;
+ }
 
     for(let serie of state.movies){
         if(serie.id == state.editId){
-            console.log(serie);
             for(let [key , value] of Object.entries(serie)){
                 for(let [clé , valeur] of Object.entries(updatedMovie)){
                     if(key == clé){
                         serie[key] = valeur;
-                        console.log(serie);
                     }
                 }
             }
         }
     }
     
+    modeAjout();  
+    
+    displaySeries();
+})
 
+function modeAjout(){
     ajouterMovie.reset();
     state.editId = null;
-    displaySeries();
     submit.classList.toggle("hidden");
     annulerModif.classList.toggle("hidden");
     modif.classList.toggle("hidden");
+}
 
-
+function chercherSerie(data){
     
-})
+}
+
+function filtrerMovie(data){
+    if(filtrer.value == ""){
+        return data;
+    }
+    const moviesfiltré = [];
+    data.forEach((movie)=>{
+          const t = movie.genres.filter((e)=>e == filtrer.value) ;
+          if(t.length>0){
+            moviesfiltré.push(movie);
+          }
+    } );
+    return moviesfiltré;
+}
+
+
+
+
+// chercher.addEventListener("input",()=>{
+//         let dataChercher = state.movies;
+//         if(filtrer.value){
+//             dataChercher = filtrerMovie(dataChercher)
+//         }
+//         dataChercher = chercherMovie(dataChercher)
+//         displaySeries(dataChercher);
+// })
+
+// filtrer.addEventListener("input",()=>{
+//         let dataChercher = movies;
+//         if(chercher.value){
+//             dataChercher = chercherMovie(dataChercher)
+//         }
+//         dataChercher = filtrerMovie(dataChercher)
+//         afficherMovies(dataChercher);
+// })

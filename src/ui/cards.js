@@ -6,6 +6,7 @@ const nomSerie = document.getElementById("nomSerie");
 const genreSerie = document.getElementById("genreSerie");
 const descSerie = document.getElementById("descSerie");
 const langueSerie = document.getElementById("langueSerie");
+const message = document.querySelector(".message");
 
 
 
@@ -70,13 +71,21 @@ export function cards (element){
         modifier.classList.add("bg-[#ffff]","text-black","py-1","px-2","rounded-xl","flex" , "justify-center");
 
 
-        supprimerBtn.addEventListener("click",()=>{
+        supprimerBtn.addEventListener("click", async ()=>{
             const confirmation = confirm("etes vous sure de supprimer ce film");
             if(!confirmation){
                 return
             }
-            remove(element.id);
+            const response = await remove(element.id);
+            if(response.status != 204 ){
+                message.textContent = response.statusText;
+                
+                
+            }
+           message.textContent = "Série supprimée";
+            state.movies = state.movies.filter((movie)=> movie.id != element.id)            
             article.remove();
+            
         })
 
 
