@@ -32,7 +32,7 @@ export function cards (element){
         const h4 = document.createElement("h4");
         div.append(h4);
         h4.classList.add("my-2");
-        h4.textContent = element.name;
+        h4.textContent = `${element.name} - ${element.language}`;
 
         const divGenres = document.createElement("div");
         div.append(divGenres);

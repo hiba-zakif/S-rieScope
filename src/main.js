@@ -15,7 +15,7 @@ const chercher = document.getElementById("chercher");
 const filtrerGenre = document.querySelector("#filtrerGenre");
 const filtrerLangue = document.querySelector("#filtrerLangue");
 const reset = document.getElementById("reset-button");
-const form = document.getElementById("filtrerRechercher");
+const formfiltrerRechercher = document.getElementById("filtrerRechercher");
 const annulerModif = document.getElementById("annulerModif");
 const submit = document.getElementById("submit");
 const submit_icon = document.querySelector("svg");
@@ -36,6 +36,7 @@ async function loadSeries(){
 
     state.movies = series;
     listergenres();
+    listerlangues();
     total_series.textContent = series.length;
 
     listeMovies.textContent = "";
@@ -46,11 +47,22 @@ async function loadSeries(){
 
      
 }
-loadSeries();
+if(localStorage.getItem("series")){
+    displaySeries(JSON.parse(localStorage.getItem("series")));
+}else{
+    loadSeries();
+}
 
-function displaySeries(){  
+
+function displaySeries(series){ 
+    
+    if(series.length == 0){
+        listeMovies.textContent = "aucune serie trouvée";
+        return
+    }
+
     listeMovies.textContent = "";
-    state.movies.forEach(element => {
+    series.forEach(element => {
         cards(element);
     });
 }
@@ -111,7 +123,7 @@ modif.addEventListener("click",(e)=>{
     
     modeAjout();  
     
-    displaySeries();
+    displaySeries(state.movies);
 })
 
 function modeAjout(){
@@ -161,9 +173,31 @@ function listergenres(){
         option.value = genre;
         option.textContent = genre;
     })
+    
+}
 
+function listerlangues(){
+    state.movies.forEach((serie)=>{
 
-   
+       const langueExist = state.langues.find((e)=>e == serie.language);
+
+        if(langueExist == undefined){
+            state.langues.push(serie.language);
+            
+        }
+       
+        
+
+    })
+  
+    
+
+    state.langues.forEach(langue=>{
+        const option = document.createElement("option");
+        filtrerLangue.append(option);
+        option.value = langue;
+        option.textContent = langue;
+    })
     
 }
 
@@ -179,11 +213,30 @@ function listergenres(){
 //         displaySeries(dataChercher);
 // })
 
-// filtrer.addEventListener("input",()=>{
-//         let dataChercher = movies;
-//         if(chercher.value){
-//             dataChercher = chercherMovie(dataChercher)
-//         }
-//         dataChercher = filtrerMovie(dataChercher)
-//         afficherMovies(dataChercher);
-// })
+filtrerGenre.addEventListener("change", async ()=>{
+        const response = await getAll("",filtrerGenre.value , filtrerLangue.value);
+        const series = await response.data;
+
+        localStorage.setItem("series",JSON.stringify(series));
+
+        displaySeries(series);
+        // console.log("ee");
+        
+})
+
+filtrerLangue.addEventListener("change", async ()=>{
+        const response = await getAll("",filtrerGenre.value , filtrerLangue.value);
+        const series = await response.data;
+
+        localStorage.setItem("series",JSON.stringify(series));
+        // console.log(localStorage.getItem("series"));
+
+        displaySeries(series);
+        
+})
+
+reset.addEventListener("click",()=>{
+    formfiltrerRechercher.reset(); 
+    localStorage.removeItem("series");  
+    loadSeries()
+})
