@@ -33,14 +33,18 @@ const ajouterMovie = document.querySelector("#ajouterMovie");
 async function loadSeries(){
     const response =  await getAll();
     const series = await response.data;
+
+    state.movies = series;
+    listergenres();
     total_series.textContent = series.length;
-    console.log(series);
-    
+
     listeMovies.textContent = "";
-    let i = 1;
+    
     series.forEach(element => {
         cards(element);        
-    });  
+    }); 
+
+     
 }
 loadSeries();
 
@@ -134,6 +138,33 @@ function filtrerMovie(data){
           }
     } );
     return moviesfiltré;
+}
+
+
+function listergenres(){
+    state.movies.forEach((serie)=>{
+        serie.genres.map((genre)=>{
+            
+            const genreExist = state.genres.find((e)=>e == genre);
+            if(genreExist == undefined){
+                state.genres.push(genre);
+                
+            }
+            
+        })
+
+    })
+
+    state.genres.forEach(genre=>{
+        const option = document.createElement("option");
+        filtrerGenre.append(option);
+        option.value = genre;
+        option.textContent = genre;
+    })
+
+
+   
+    
 }
 
 
